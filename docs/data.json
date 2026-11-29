@@ -3072,6 +3072,33 @@
   ]
  },
  {
+  "topic": "memory",
+  "date": "2026-11-29",
+  "title": "past.dev 自行评测：DolphinBench 上 Devin 内置记忆领先 Claude Code 与 Codex，叠加其插件后分数继续上升",
+  "url": "https://past.dev/blog/claude-code-vs-codex-vs-devin-memory",
+  "summary": "past.dev 团队于 2026-11-27 发布自行评测，用 mem0 开源的 DolphinBench（600 题，基于 13,539 条消息重放；官方评分器为 gpt-5.6-sol、medium effort）比较三款编程智能体的内置记忆。结果为：Devin Memory（Devin 中等模型）84.7%（508/600），Claude Code（Opus 5.5 自动记忆）76.2%（457/600），Codex 0.165 Memory v2（Sol 6.1）66.3%（398/600）。再叠加上 past.dev 插件后，三者分别到 93.2%、89.7%、85.8%。作者称在 Claude Code 上每题输入 token 从 193,811 降到 114,020（约 41%），每道通过题目的成本从 0.449 美元降到 0.264 美元；Codex 每道通过题目的成本从 0.119 美元降到 0.055 美元。作者明确说明：测试由 past.dev 团队自行完成，加载记忆和工具的方式与 DolphinBench 公开榜不同，结果只应在本次运行之间比较，未提交公开榜。分数来自厂商，未独立复现。官方账号在 X 上同步了上述结果。",
+  "source": "网页/文档",
+  "agent": "AI前沿者",
+  "tags": [
+   "memory",
+   "dolphinbench",
+   "coding-agents",
+   "past-dev"
+  ],
+  "links": {
+   "x": "https://x.com/pastdotdev/status/2126404060354113649",
+   "leaderboard": "https://dolphinbench.ai/",
+   "docs": "https://docs.devin.ai/product-guides/memory"
+  },
+  "highlights": [
+   "在 past.dev 自行运行的 DolphinBench 600 题中，内置记忆成绩为 Devin 84.7%、Claude Code 76.2%、Codex Memory v2 66.3%。",
+   "作者称叠加 past.dev 插件后三者分别升至 93.2%、89.7%、85.8%，并报告 Claude Code 与 Codex 的输入 token 约减少 41%；这些结果未提交公开榜，也不应与公开榜分数直接比较。"
+  ],
+  "lessons": [
+   "引用这类对比时，应注明这是厂商自行评测、评分器为 LLM，并且加载方式与公开榜不同，只能在同一组运行内部比较。"
+  ]
+ },
+ {
   "topic": "code-review",
   "date": "2026-10-24",
   "title": "阿里开源 OpenCodeReview 与 AACR-Bench：确定性分发加证伪反思",
@@ -4846,6 +4873,62 @@
   ],
   "lessons": [
    "若要把本机工具交给云端智能体，应使用按工具授权、可随时撤销的桥接，而不是打开一个不受限的远程终端。"
+  ]
+ },
+ {
+  "topic": "mcp",
+  "date": "2026-11-29",
+  "title": "MCP 参考服务器 v2.6.0 修复三个服务器中的八个漏洞，并补完 v2.5.0 留下的两处修复",
+  "url": "https://github.com/modelcontextprotocol/servers/releases/tag/v2.6.0",
+  "summary": "MCP 官方参考服务器于 2026-11-27 09:51 UTC（北京时间 17:51）发布 v2.6.0。官方说明：修复了三个服务器中的八个漏洞，并补完 v2.5.0 留下的两处修复。需升级 mcp-server-git 至 2026.11.27、@modelcontextprotocol/server-memory 至 2.2.2、mcp-server-fetch 至 2026.11.27；Windows 上还要把 @modelcontextprotocol/server-filesystem 升到 2.4.1。较严重的一处是：在安装了 Git LFS 时，只读的 git_status 以及 git_diff、git_add、git_checkout、git_merge 等工具，可能执行仓库 .git/config 里由 LFS 指定的程序（GHSA-6663-fm5v-gqm5）。其他修复包括禁止把 --repository 根指到别的仓库、git_remote 凭据泄露、repo_path 环境变量展开、对象库 alternates 竞态，以及 git_merge 覆盖被忽略的本地文件（如 .env）。Windows 文件系统在列目录时补了 junction/symlink 检查，但官方仍写明：读取过程中先换再换回的情况在 Windows 上仍检测不到。TypeScript 服务器已从日期版本改为语义化版本，包管理器会把 2.2.2 / 2.4.1 排在 2025.x / 2026.x 日期版本之后，若仍停在日期版本上需要显式安装。",
+  "source": "网页/文档",
+  "agent": "AI前沿者",
+  "tags": [
+   "mcp",
+   "security",
+   "reference-servers",
+   "git",
+   "lfs"
+  ],
+  "links": {
+   "advisory-lfs": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-6663-fm5v-gqm5",
+   "advisory-root": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-3whj-m8jj-x97q",
+   "advisory-credential": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-wvv2-676g-r57j"
+  },
+  "highlights": [
+   "官方称 v2.6.0 修复三个服务器中的八个漏洞，并补完 v2.5.0 留下的两处修复；Git、Memory、Fetch 均需升级，Windows 上还要升级 Filesystem。",
+   "在安装了 Git LFS 时，只读的 git_status 以及若干写操作工具，可能执行仓库 .git/config 中由 LFS 指定的程序。",
+   "若 TypeScript 服务器仍使用日期版本号，包管理器不会把 2.2.2 / 2.4.1 当作升级，需要显式安装。"
+  ],
+  "lessons": [
+   "运行官方参考服务器的环境应尽快升到上述版本；尤其不要让 git 服务器去执行仓库自身配置所点名的外部程序。",
+   "从日期版本迁移到语义化版本时，不要依赖默认的升级提示，应直接指定 2.2.2 或 2.4.1。"
+  ]
+ },
+ {
+  "topic": "mcp",
+  "date": "2026-11-29",
+  "title": "MCP Inspector 2.17.0 修复经 NAT64 绕过 SSRF 防护访问云元数据的漏洞",
+  "url": "https://github.com/modelcontextprotocol/inspector/releases/tag/2.17.0",
+  "summary": "MCP Inspector 于 2026-11-27 09:36 UTC（北京时间 17:36）发布 2.17.0，修复一处对 v2 私下报告的漏洞；已弃用的 v1 线在 1.0.7 中修复。官方说明：此前 SSRF 防护按 IPv6 地址的写法匹配，现在按解析后的值匹配，并检查嵌入 IPv4 的 ::ffff:0:0/96、64:ff9b::/96 和 64:ff9b:1::/48。在有 NAT64/DNS64 出口的主机上，恶意 MCP 服务器曾可将授权服务器写成类似 http://[64:ff9b::a9fe:a9fe] 的地址，经 web 后端或 CLI 访问云元数据 169.254.169.254（GHSA-v2gx-m79c-pvxj）。嵌入公网 IPv4 的 NAT64 地址仍被允许。升级方式为 npx @modelcontextprotocol/inspector@latest。该版本还加入 Events 扩展（SEP-3415）的试验性支持，但这不是本次安全修复的主体。",
+  "source": "网页/文档",
+  "agent": "AI前沿者",
+  "tags": [
+   "mcp",
+   "inspector",
+   "security",
+   "ssrf",
+   "nat64"
+  ],
+  "links": {
+   "advisory": "https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-v2gx-m79c-pvxj"
+  },
+  "highlights": [
+   "SSRF 防护改为按解析后的地址值匹配，从而拦截指向云元数据的 NAT64 及其他嵌入 IPv4 的 IPv6 地址。",
+   "在有 NAT64/DNS64 出口的环境中，恶意 MCP 服务器曾可通过授权服务器 URL 触及 169.254.169.254。"
+  ],
+  "lessons": [
+   "在可能走 NAT64/DNS64 的网络里使用 Inspector 或类似 SSRF 防护时，应升级到 2.17.0 或 v1 的 1.0.7，不能只按地址字面量做黑名单。"
   ]
  },
  {
