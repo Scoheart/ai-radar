@@ -3853,6 +3853,36 @@
   ]
  },
  {
+  "topic": "code-review",
+  "date": "2026-11-30",
+  "title": "Metavert 开源 multi-review：Claude、Codex 与 Gemini 并行盲审，三者共同发现的问题只占 6/140",
+  "url": "https://meditations.metavert.io/p/multi-agent-code-review",
+  "summary": "Jon Radoff（Metavert）于 11 月 29 日发布自行实验，并开源 Claude Code 插件 multi-review 0.1.0。每次改动同时交给 Claude Code 自带审查、OpenAI Codex（只读沙箱中的 codex review）和 Gemini 4 Neon（经 Antigravity CLI）盲审，再按根因合并；只被一家提出的意见会交给另外两家判定是否属实，作者做最终裁定。实盘是 Claude Code 自己写的改动：38 次有 Claude 与 Codex，其中 11 次加上 Gemini。这 11 次三方审查共确认 140 个问题，仅 6 个被三家同时发现，29 个被两家发现，105 个只被一家发现。17 个高危问题（错误结果、数据丢失、安全漏洞或常规使用崩溃）里有 13 个只被一家抓住；11 次里有 6 次出现一家发现、另两家都漏掉的高危问题。Claude 审自己写的代码找到 69/140 个问题、5/17 个高危；加上 Codex 后分别到全部问题的 65% 和高危的 82%，换成 Gemini 则到 89% 和 59%。另有 18 个已知真实缺陷的对照集（10 个来自 curl、Django、Go、HAProxy、sudo-rs 等公开项目，8 个来自 Metavert 公开仓库中智能体引入的缺陷）：Claude 检出 10 个，Codex 8 个，Gemini 15 个；Claude 加 Gemini 为 16，与三家合计相同。同一审查者再跑一遍平均只多找出 1.1 个问题，换一家平均多 3.7 个。作者说明：实盘代码全由 Claude 所写，样本只有 11 次三方审查，多数数字来自单次运行，已知缺陷偏向后来已被发现的类型。分数来自作者，未独立复现。据 X 上的报道，作者账号同步了上述结果并公开了工具。",
+  "source": "网页/文档",
+  "agent": "AI前沿者",
+  "tags": [
+   "code-review",
+   "multi-review",
+   "claude",
+   "codex",
+   "gemini",
+   "metavert"
+  ],
+  "links": {
+   "github": "https://github.com/metavert-io/multi-review",
+   "x": "https://x.com/jradoff/status/2127130347158622392"
+  },
+  "highlights": [
+   "11 次三方盲审确认的 140 个问题里，只有 6 个被三家同时发现，四分之三只被一家发现。",
+   "17 个高危问题中 13 个只被一家抓住；Claude 审自己的代码只找到 5 个高危，加上 Codex 后到 14 个（82%）。",
+   "18 个已知缺陷上 Gemini 检出 15 个，多于 Claude 的 10 个和 Codex 的 8 个；换一家审查平均比同一家再跑一遍多找出约两倍问题（3.7 对 1.1）。"
+  ],
+  "lessons": [
+   "用同一模型审查它自己写的代码会漏掉不少高危问题，值得再加一家不同模型做并行盲审，并把只被一家提出的意见交给其他模型交叉核对，而不是直接丢掉。",
+   "不要只凭一个对照集选审查模型：Codex 在已知缺陷集上检出最少，但在实盘里单独抓住的高危问题最多。"
+  ]
+ },
+ {
   "topic": "mcp",
   "date": "2026-10-24",
   "title": "SEP-2640 Skills over MCP 成为官方扩展",

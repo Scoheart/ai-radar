@@ -55,6 +55,7 @@
 
 ## 代码审查
 
+- [2026-11-30](topics/code-review/2026-11-30.md)（1 条）
 - [2026-11-27](topics/code-review/2026-11-27.md)（1 条）
 - [2026-11-24](topics/code-review/2026-11-24.md)（2 条）
 - [2026-11-21](topics/code-review/2026-11-21.md)（1 条）
