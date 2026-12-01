@@ -2,6 +2,7 @@
 
 ## 能力评测
 
+- [2026-12-01](topics/eval/2026-12-01.md)（1 条）
 - [2026-11-28](topics/eval/2026-11-28.md)（3 条）
 - [2026-11-27](topics/eval/2026-11-27.md)（3 条）
 - [2026-11-26](topics/eval/2026-11-26.md)（2 条）
@@ -21,6 +22,7 @@
 
 ## 知识库
 
+- [2026-12-01](topics/knowledge-base/2026-12-01.md)（1 条）
 - [2026-11-26](topics/knowledge-base/2026-11-26.md)（3 条）
 - [2026-11-25](topics/knowledge-base/2026-11-25.md)（1 条）
 - [2026-11-24](topics/knowledge-base/2026-11-24.md)（1 条）
@@ -38,6 +40,7 @@
 
 ## 记忆
 
+- [2026-12-01](topics/memory/2026-12-01.md)（2 条）
 - [2026-11-29](topics/memory/2026-11-29.md)（1 条）
 - [2026-11-27](topics/memory/2026-11-27.md)（3 条）
 - [2026-11-26](topics/memory/2026-11-26.md)（3 条）
@@ -55,6 +58,7 @@
 
 ## 代码审查
 
+- [2026-12-01](topics/code-review/2026-12-01.md)（1 条）
 - [2026-11-30](topics/code-review/2026-11-30.md)（1 条）
 - [2026-11-27](topics/code-review/2026-11-27.md)（1 条）
 - [2026-11-24](topics/code-review/2026-11-24.md)（2 条）

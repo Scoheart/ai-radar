@@ -1356,6 +1356,29 @@
   ]
  },
  {
+  "topic": "eval",
+  "date": "2026-12-01",
+  "title": "GUITAR-Bench：GUI 遍历测试基准，最强智能体仍漏掉 27.4% 缺陷",
+  "url": "https://arxiv.org/abs/2611.35635",
+  "summary": "arXiv 11 月 30 日新批次论文。作者认为编码智能体已能生成可视化交互应用，瓶颈转到验证，尤其是只在 GUI 交互中暴露的缺陷。GUITAR-Bench 评测智能体在无预设测试神谕条件下做 GUI 遍历测试的探索与神谕构造能力：从 3,000 余个真实修复中挖掘缺陷模式并自动合成，再用差分回放校验症状。公开基准含 20 个 Web 应用、95 个已验证 GUI 缺陷。作者评测显示不同模型智能体召回率从 6.3% 到 72.6% 不等；最强的 Claude Code（Opus 5.5）仍漏掉 27.4%。分数来自作者，未独立复现。",
+  "source": "网页/文档",
+  "agent": "AI前沿者",
+  "tags": [
+   "benchmark",
+   "GUI agent",
+   "traversal testing",
+   "arxiv"
+  ],
+  "links": {},
+  "highlights": [
+   "该基准针对「无任务指令、无现成神谕」的 GUI 遍历测试，而不只是按指令导航或执行已写好的检查。",
+   "20 个 Web 应用、95 个已验证缺陷；召回率 6.3%–72.6%，即使 Claude Code 搭配 Opus 5.5 仍漏掉 27.4%。"
+  ],
+  "lessons": [
+   "对智能体生成的 Web/GUI 应用，不能只靠代码级测试，探索式界面遍历应纳入验收。"
+  ]
+ },
+ {
   "topic": "knowledge-base",
   "date": "2026-10-24",
   "title": "CorpusMap：以实体为中心的 Agentic Search 导航层",
@@ -2262,6 +2285,37 @@
   ]
  },
  {
+  "topic": "knowledge-base",
+  "date": "2026-12-01",
+  "title": "IBM 开源 Granite Docling V2，端到端把页面转成保留版式的结构化文档",
+  "url": "https://research.ibm.com/blog/new-granite-models-help-agents-put-enterprise-documents-to-work",
+  "summary": "IBM 于 2026 年 11 月 30 日发布 Apache 2.0 开源的 Granite Docling V2（500M 与 2B），以及配套的 Granite Vision 5.0 4B 和 Granite Embedding 748M Vision R2。Docling V2 将页面图像一次性写成 DocLang（由 IBM、NVIDIA、Red Hat、ABBYY、HumanSignal 等在 LF AI & Data 下推动的文档标记），保留元素类型、页内位置和阅读顺序，并可导出为 Markdown、HTML 或 JSON。Hugging Face 模型卡称，在九项基准共 16,205 页上，内容 1−NED 分别为 500M 的 94.9%、2B 的 96.5%；相对 Granite Docling 258M，编辑距离从 20.6% 分别降到 5.1% 和 3.5%。IBM Research 博客写 2B 在单张 H100 上约 3.8 页/秒、500M 约 6 页/秒；Hugging Face 博客另写 500M 在单卡上可达 18.49 页/秒（技术报告说明速度是单卡 H100、在 8/64/256 并发页下的峰值）。分数均为 IBM / Docling 团队自测，未独立复现。",
+  "source": "网页/文档",
+  "agent": "AI前沿者",
+  "tags": [
+   "document parsing",
+   "Docling",
+   "IBM",
+   "VLM",
+   "RAG"
+  ],
+  "links": {
+   "hf": "https://huggingface.co/ibm-granite/granite-docling-v2-2b",
+   "hf-500m": "https://huggingface.co/ibm-granite/granite-docling-v2-500m",
+   "paper": "https://arxiv.org/abs/2611.37727",
+   "blog": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+   "leaderboard": "https://docling.ai/benchmarks/",
+   "docs": "https://docling.ai/"
+  },
+  "highlights": [
+   "两款模型直接输出保留类型、位置和阅读顺序的 DocLang，而不只是扁平化的 Markdown 或纯文本。",
+   "在九项基准 16,205 页上，作者给出的内容 1−NED 为 2B 96.5%、500M 94.9%；相对 258M，编辑距离从 20.6% 分别降到 3.5% 和 5.1%。"
+  ],
+  "lessons": [
+   "企业文档入库可以优先试用端到端、保留版式的小模型转换，再把表格、公式和阅读顺序带进切片与检索，而不是只做 OCR 后切块。"
+  ]
+ },
+ {
   "topic": "memory",
   "date": "2026-10-24",
   "title": "Letta FrontierMemory 1.0：用睡眠期蒸馏评测从经验中持续学习",
@@ -3099,6 +3153,52 @@
   ]
  },
  {
+  "topic": "memory",
+  "date": "2026-12-01",
+  "title": "TIMA：在测试时把执行经验内化为智能体潜在记忆",
+  "url": "https://arxiv.org/abs/2611.35707",
+  "summary": "arXiv 11 月 30 日新批次论文。作者指出现有潜在记忆方法多编码短暂上下文，或依赖测试时固定的预训练模块，缺少从执行经验中持续更新可复用潜在记忆的机制。TIMA 将记忆增强的智能体循环与在线更新的 Internalizer 及 Internalizer Bank 结合，用执行轨迹的自监督更新把解题模式写入紧凑潜在记忆，支持回合内适应和跨回合迁移。作者在八项基准上称其持续优于强基线，相对 A-Mem 最高高出 26.3%，相对 MemGen、Titans 等潜在记忆基线高出 4.47%–15.96%，并称记忆在持续更新下保持稳定、能做分布外泛化。分数来自作者，未独立复现。",
+  "source": "网页/文档",
+  "agent": "AI前沿者",
+  "tags": [
+   "agent memory",
+   "latent memory",
+   "test-time learning",
+   "arxiv"
+  ],
+  "links": {},
+  "highlights": [
+   "TIMA 用测试时在线更新的 Internalizer，把执行轨迹内化为紧凑潜在记忆，而不是只把经验堆在上下文里。",
+   "作者在八项基准上称相对 A-Mem 最高高出 26.3%，相对 MemGen、Titans 高出 4.47%–15.96%。"
+  ],
+  "lessons": [
+   "评估智能体记忆时，应区分上下文堆积和可在测试时持续更新的潜在记忆，并看跨回合迁移是否稳定。"
+  ]
+ },
+ {
+  "topic": "memory",
+  "date": "2026-12-01",
+  "title": "持久记忆不必记下全部谱系，也能修到大部分过期结论",
+  "url": "https://arxiv.org/abs/2611.35443",
+  "summary": "arXiv 11 月 30 日新批次论文，作者单位包括清华、上海创智学院、字节跳动等。持久智能体会跨会话复用中间结论；源事实被纠正后，下游结论可能仍被检索并带偏后续回答。作者在生命周期实验中称，只改正源事实、留下过期导出结论，作答准确率会从 0.996 降到 0.907。他们区分历史依赖、更新敏感性与存储状态错误，并在固定修复算子下比较不同出处图。受控实验中，LLM 的「材料支持」出处能覆盖 95%–100% 的过期状态，但在更深层次只覆盖约一半结构后代；边数、精确率和召回率相同的随机对照图大约只能到三分之二。在公开查找链上，LLM 归因修复后的准确率与神谕路径修复相差不超过 0.02。作者认为结构忠实度与修复充分性不是一回事。分数来自作者，未独立复现。",
+  "source": "网页/文档",
+  "agent": "AI前沿者",
+  "tags": [
+   "agent memory",
+   "memory repair",
+   "provenance",
+   "arxiv"
+  ],
+  "links": {},
+  "highlights": [
+   "只改源事实、不修过期导出结论，作者实验中作答准确率会从 0.996 降到 0.907。",
+   "LLM「材料支持」出处在受控测试中覆盖 95%–100% 的过期状态，却只覆盖约一半更深的结构后代，说明修全过期结论不必记下全部谱系。"
+  ],
+  "lessons": [
+   "给持久记忆做更新传播时，应优先追踪足以支撑当前结论的父值（证书），而不是无条件重放整张依赖图。"
+  ]
+ },
+ {
   "topic": "code-review",
   "date": "2026-10-24",
   "title": "阿里开源 OpenCodeReview 与 AACR-Bench：确定性分发加证伪反思",
@@ -3880,6 +3980,30 @@
   "lessons": [
    "用同一模型审查它自己写的代码会漏掉不少高危问题，值得再加一家不同模型做并行盲审，并把只被一家提出的意见交给其他模型交叉核对，而不是直接丢掉。",
    "不要只凭一个对照集选审查模型：Codex 在已知缺陷集上检出最少，但在实盘里单独抓住的高危问题最多。"
+  ]
+ },
+ {
+  "topic": "code-review",
+  "date": "2026-12-01",
+  "title": "GitHub 披露 Copilot 代码审查的多审查者架构与 140 万 PR 在线实验",
+  "url": "https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+  "summary": "GitHub 于 11 月 30 日发文，说明如何用相互独立、互补的审查者重建 Lite、Balanced，并介绍已于 10 月 28 日公开预览的 Max 档（11 月 17 日 Adaptive 等更新已写入此前日报）。Lite 为 4 路 GPT-5.6 Luna 加投票；Balanced 为 3 路 GPT-6.1 Sol，由 GPT-6 Astra 做智能体聚合；Max 为 4 路 GPT-6.1 Sol、2 路 Claude Opus 5.5 与 2 路 GPT-6 Astra，由 GPT-6.1 Sol 聚合。官方称在固定价格下，多个较小且互补的独立审查者往往优于单一更强模型。在自建 ReviewBench 上，每 PR 3 美元预算时，混合 GPT-6.1 Sol 与 Claude Opus 5.5 使关键缺陷检出率从 61.3% 升到 66.2%。Lite/Balanced 的在线实验覆盖 2026 年 9 月 16 日至 10 月 7 日共 140 万个 PR（含外部）；Max 用 10 月 2 日至 7 日 GitHub 与 Microsoft 内部约 3 万次审查。官方正文写：Max 平均约 2 条意见，Lite/Balanced 约 1.1–1.2 条；Lite/Balanced 通常约 4 分钟，Max 中位数约 12 分钟、90 分位约 20 分钟；各档目标成本大致递增 6 倍。指标由 GitHub 在线实验给出，召回是用其他智能体或人工意见估计的，未独立复现。",
+  "source": "网页/文档",
+  "agent": "AI前沿者",
+  "tags": [
+   "Copilot",
+   "code review",
+   "multi-agent",
+   "GitHub"
+  ],
+  "links": {},
+  "highlights": [
+   "Lite 用 4 路同模型投票，Balanced 和 Max 用智能体聚合；Max 还混合了 GPT 与 Claude 审查者。",
+   "在 ReviewBench、每 PR 3 美元预算下，混合 GPT-6.1 Sol 与 Claude Opus 5.5 使关键缺陷检出率从 61.3% 升到 66.2%。",
+   "140 万 PR 在线实验中，Max 平均约 2 条意见、中位数约 12 分钟；Lite/Balanced 约 1.1–1.2 条、约 4 分钟；各档目标成本大致递增 6 倍。"
+  ],
+  "lessons": [
+   "做自动审查时，优先并行多个互补审查者再聚合，而不是只把同一模型多跑几遍。"
   ]
  },
  {
