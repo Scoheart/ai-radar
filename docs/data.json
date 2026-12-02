@@ -1379,6 +1379,79 @@
   ]
  },
  {
+  "topic": "eval",
+  "date": "2026-12-02",
+  "title": "FrontierCowork：120 项真实职业交付物基准，最强系统 58.2/100",
+  "url": "https://arxiv.org/abs/2611.41685",
+  "summary": "清华团队发布 FrontierCowork（arXiv:2611.41685），用 120 项任务覆盖办公文档、沟通、研究、工程、商务运营和媒体设计，要求产出可用的专业交付物（如可运行表格或可编辑设计稿）。作者沿时间与空间轴概括六类协作难点：工作延续、长程执行、动态适应、需求发现、跨资源依赖和多模态落地；评分以隐藏校验器为主，无法程序化检查的质量再用独立模型评审。十个前沿系统中最强为 58.2/100，且在六个领域中的四个仍低于 60。分数来自作者，未独立复现。",
+  "source": "网页/文档",
+  "agent": "AI前沿者",
+  "tags": [
+   "benchmark",
+   "agent",
+   "professional-work",
+   "arxiv"
+  ],
+  "links": {
+   "github": "https://github.com/nf202/FrontierCowork"
+  },
+  "highlights": [
+   "基准强调在既有工作上继续执行、并交出可用专业交付物，而不是回答关于工作的问题。",
+   "作者称十个前沿系统中最强仅 58.2/100，六个领域中有四个仍低于 60。"
+  ],
+  "lessons": [
+   "评职业智能体时，应同时覆盖工作延续、需求发现和跨资源依赖，并用隐藏校验器检查交付物，而不是只看一次性问答正确率。"
+  ]
+ },
+ {
+  "topic": "eval",
+  "date": "2026-12-02",
+  "title": "PhoneBench：现有手机基准接近饱和，多应用日常任务最强仅 10.5%",
+  "url": "https://arxiv.org/abs/2611.41383",
+  "summary": "Sabi AI Lab 的 PhoneBench（arXiv:2611.41383）指出，手机智能体在 AndroidWorld 上已达 98%、在 MobileWorld 的 GUI 任务上达 82%，但在其日常多应用任务上，测试的最强模型只解决 10.5%。公开排行榜划分 PhoneBench-Hard 含 178 项任务，要求在 13 个应用（含 Slack、X 等开源自建替代）之间传递电话号码、时间或姓名，并处理过时或相似干扰，或在请求含糊时向用户确认；全部由代码评分，且评分器都对照近误终态做过测试。该 10.5% 为三次尝试的均值，没有任何模型在三次都解决超过 2.8% 的任务；普通步骤完成率可达 89%，但携带关键取值的步骤最多 18%。作者还称，MobileWorld GUI 任务中 32%、抽查的 AndroidWorld 任务中 14%，会接受错误终态。分数与评分器审计来自作者，未独立复现。",
+  "source": "网页/文档",
+  "agent": "AI前沿者",
+  "tags": [
+   "benchmark",
+   "phone-agent",
+   "GUI",
+   "arxiv"
+  ],
+  "links": {},
+  "highlights": [
+   "作者称既有手机基准已接近饱和，但 PhoneBench-Hard 上最强模型三次尝试均值只有 10.5%，且没有任何模型三次都解决超过 2.8%。",
+   "对已发布评分器的近误终态测试中，MobileWorld GUI 任务有 32%、抽查的 AndroidWorld 任务有 14% 会接受错误终态。"
+  ],
+  "lessons": [
+   "手机或 GUI 基准若任务直接点名应用和改动，容易高估可用性；评分器本身也要用故意错误的终态做对抗测试。"
+  ]
+ },
+ {
+  "topic": "eval",
+  "date": "2026-12-02",
+  "title": "No Reset：去掉任务级重置后，持久会话成为独立能力和训练信号",
+  "url": "https://arxiv.org/abs/2611.41417",
+  "summary": "论文 No Reset（arXiv:2611.41417）把 GAIA2 和 SWE-Bench Pro 改成顺序评测：同一批任务和评分器不变，智能体在一次持久会话中连续解决最多 20 或 40 个任务，对话、文件（以及 GAIA2 中的记忆与环境状态）会留下来。作者称 Opus 4.6 和 GPT-5.4 接近各自的独立基线，DeepSeek v4 Pro 平均下降 5.9 个百分点；即便正确率持平，所有模型也会少输出 20%–60% 的 token，并复用先前脚本和假设。他们提出在持久会话里训练的 Sequential RL：仅用 GAIA2 风格数据训练后，在从未见过的 SWE-Bench Pro 上，顺序评测差距降到 6.0 个百分点，而同样数据的单任务 RL 为 21.9 个百分点。分数来自作者，未独立复现。",
+  "source": "网页/文档",
+  "agent": "AI前沿者",
+  "tags": [
+   "benchmark",
+   "persistent-agent",
+   "RL",
+   "arxiv"
+  ],
+  "links": {
+   "demo": "https://romainfrog.github.io/no-reset/"
+  },
+  "highlights": [
+   "去掉任务级重置后，隔离评测中接近的模型会分开：作者称 Opus 4.6 与 GPT-5.4 仍接近基线，DeepSeek v4 Pro 平均下降 5.9 个百分点。",
+   "在持久会话中用同一批 任务做 Sequential RL，作者称其在未见过的 SWE-Bench Pro 上把顺序差距降到 6.0 个百分点，而单任务 RL 为 21.9 个百分点。"
+  ],
+  "lessons": [
+   "部署态智能体应增加顺序评测：同一会话连续做多项任务，并检查是否把未验证的假设带进后续任务。"
+  ]
+ },
+ {
   "topic": "knowledge-base",
   "date": "2026-10-24",
   "title": "CorpusMap：以实体为中心的 Agentic Search 导航层",
@@ -2316,6 +2389,60 @@
   ]
  },
  {
+  "topic": "knowledge-base",
+  "date": "2026-12-02",
+  "title": "MExAS：穷尽式智能体搜索基准，最强 Opus 5.5 仅 64.4% F1",
+  "url": "https://arxiv.org/abs/2611.41869",
+  "summary": "宾夕法尼亚大学与 Oracle AI 的 MExAS（arXiv:2611.41869）评测智能体是否能在大规模语料中找全所有相关文档，覆盖事实核查、编程、法律和医学共 10 个语料（约 4.6K 至 291K 篇），共 100 组查询–语料对，目标文档约只占 5%。作者用 Codex 上的 GPT-6.1-Sol、GPT-6-Astra，以及 Claude Code 上的 Opus 5.5 做评测，称所有智能体都无法完美召回；最强的 Opus 5.5 为 64.4% F1、召回 81.9%，但消耗约为语料本身 2.56 倍的 token。基于 Codex 的智能体召回为 62.8%–69.6%，token 消耗约 0.06–0.08 倍，即便只审阅了不到 50% 的语料，也很少承认结果可能不完整。文档分类与从语料中检索之间有约 30 个 F1 百分点的差距。分数来自作者，未独立复现。",
+  "source": "网页/文档",
+  "agent": "AI前沿者",
+  "tags": [
+   "agentic-search",
+   "benchmark",
+   "RAG",
+   "arxiv"
+  ],
+  "links": {
+   "hf": "https://huggingface.co/datasets/CogComp/MExAS"
+  },
+  "highlights": [
+   "穷尽检索与会做文档分类不是一回事：作者称二者之间约有 30 个 F1 百分点的差距，最强 Opus 5.5 也只有 64.4% F1。",
+   "Codex 智能体在只审阅不到一半语料时，也很少在输出中承认结果可能不完整。"
+  ],
+  "lessons": [
+   "做法律或医学这类需要找全的搜索时，不能只看最终答案是否像样，还要检查召回是否完整，以及智能体有没有声明覆盖范围。"
+  ]
+ },
+ {
+  "topic": "knowledge-base",
+  "date": "2026-12-02",
+  "title": "Context2Agent Bench：从杂乱知识构建并持续更新客服智能体",
+  "url": "https://arxiv.org/abs/2611.40555",
+  "summary": "Context2Agent（C2A）Bench（arXiv:2611.40555）不再假设组织知识已经整理好并直接交给运行时智能体。基准含 668 张客服工单和 14 种模拟客户行为：先由构建智能体把杂乱的公司记录做成客服智能体，再在六个政策阶段上原地更新。作者称在 15,571 段多轮对话中，多数失败发生在运行时，即便构建结果里已经包含所需规则。只读 shell 浏览持续优于检索索引；编译后的 wiki 能把服务成本大约减半，并且比原始文档更能应对规则变更。未写明的政策缺口和客户自行更正会让所有模型都严重失败。分数来自作者和官方站点，未独立复现。",
+  "source": "网页/文档",
+  "agent": "AI前沿者",
+  "tags": [
+   "knowledge-base",
+   "agent",
+   "RAG",
+   "customer-support",
+   "arxiv"
+  ],
+  "links": {
+   "github": "https://github.com/c2a-bench/c2a-bench",
+   "demo": "https://c2abench.com/",
+   "hf": "https://huggingface.co/datasets/observeai/c2a-bench",
+   "dataset": "https://huggingface.co/datasets/observeai/c2a-bench-runs"
+  },
+  "highlights": [
+   "多数失败发生在运行时，即使构建阶段已经写入所需规则，说明有知识并不等于会按当前政策执行。",
+   "作者称只读 shell 浏览优于检索索引，编译 wiki 大约能把服务成本减半，也比原始文档更能跟上规则变更。"
+  ],
+  "lessons": [
+   "企业知识库评测应覆盖「先从杂乱材料建成智能体、再随政策改版更新」的全过程，并区分构建错误和运行时执行错误。"
+  ]
+ },
+ {
   "topic": "memory",
   "date": "2026-10-24",
   "title": "Letta FrontierMemory 1.0：用睡眠期蒸馏评测从经验中持续学习",
@@ -3199,6 +3326,56 @@
   ]
  },
  {
+  "topic": "memory",
+  "date": "2026-12-02",
+  "title": "OmniMemBench：跨图像、音频和视频的长期记忆基准，检索与作答分开计分",
+  "url": "https://arxiv.org/abs/2611.41580",
+  "summary": "清华与阿里通义等提出 OmniMemBench（arXiv:2611.41580），用多会话对话同时覆盖图像（49.9%）、音频（39.6%）和视频（10.5%），含 103 个角色；基础 128K 档有 2,719 道问答，四个上下文档（128K 至 1M token）合计 6,655 道。防泄漏流水线会去掉仅凭对话文本就能回答的问题。两项由 LLM 评判的检索指标（Clue Coverage 与 Entry Relevance）按检索到的内容而非条目 ID 计分，以便同时比较 RAG 和会改写记忆的系统。作者用 GLM-5.2 做裁判，并与人工标注做了对照。在 Omni 轨上，最强全上下文模型 Gemini-3.1-Pro 总体 0.750，但单跳事实题 NaiveRAG 为 0.980、该模型为 0.816；主对比中 NaiveRAG 0.606，高于最强记忆方法 AUGUSTUS 的 0.520。作者还称，把媒体转成字幕在四种都支持的方法里都优于索引原始媒体。分数来自作者，未独立复现。",
+  "source": "网页/文档",
+  "agent": "AI前沿者",
+  "tags": [
+   "memory",
+   "benchmark",
+   "multimodal",
+   "RAG",
+   "arxiv"
+  ],
+  "links": {
+   "github": "https://github.com/jshmshijh/OmniMemBench",
+   "hf": "https://huggingface.co/datasets/jshmsjh/OmniMemBench"
+  },
+  "highlights": [
+   "该基准把检索质量按内容而不是条目 ID 计分，从而可以同时诊断 RAG 和会改写、合并记忆条目的系统。",
+   "作者称全上下文最强模型总体更高，但单跳事实查找上简单检索更好；主对比中 NaiveRAG 0.606，高于最强记忆方法 AUGUSTUS 的 0.520。"
+  ],
+  "lessons": [
+   "多模态长期记忆评测应排除文本可泄漏的题目，并把检索失败和作答失败分开看，不能只报一个总分。"
+  ]
+ },
+ {
+  "topic": "memory",
+  "date": "2026-12-02",
+  "title": "HeadMem：只用检索头的压缩 key 做提问前记忆，体积约为全量 KV 的 1/290",
+  "url": "https://arxiv.org/abs/2611.41395",
+  "summary": "港中文与北邮的 HeadMem（arXiv:2611.41395）利用模型里已有的检索头：每个模型只需检测一次，之后只保存这些头的压缩 key，在 Llama-3.1-8B 上作者称比全量 KV cache 少用约 290 倍内存。问题到来时，用这些头自己的 softmax 选出模型要重读的 token，无需额外训练、额外模型，也不必对每个问题再扫一遍上下文。在多问题 RULER 风格上下文上，作者称单独使用就大幅超过四种 KV 压缩方法；与 StreamingLLM 或 SnapKV 共享 token 预算时，各长度上仍能保留全预算分数的 90% 以上。与 BM25 或稠密检索融合后，在 128k token 上超过 BM25 和带重排的稠密 RAG（Llama-3.1-8B 与 Qwen2.5-7B）。分数来自作者，未独立复现。文中未提供官方代码仓库。",
+  "source": "网页/文档",
+  "agent": "AI前沿者",
+  "tags": [
+   "memory",
+   "KV-cache",
+   "retrieval-heads",
+   "arxiv"
+  ],
+  "links": {},
+  "highlights": [
+   "作者称只需保存检索头的压缩 key，在 Llama-3.1-8B 上约为全量 KV cache 的 1/290，且提问时不必再扫一遍上下文。",
+   "在多问题 RULER 风格设定中，作者称其单独使用就明显优于四种 KV 压缩方法，并可以和已有压缩或检索记忆共享预算。"
+  ],
+  "lessons": [
+   "先读后问的长期记忆，不必先丢掉证据或保存整份 KV；可以先检验模型自带检索头能否在提问前建索引。"
+  ]
+ },
+ {
   "topic": "code-review",
   "date": "2026-10-24",
   "title": "阿里开源 OpenCodeReview 与 AACR-Bench：确定性分发加证伪反思",
@@ -4004,6 +4181,29 @@
   ],
   "lessons": [
    "做自动审查时，优先并行多个互补审查者再聚合，而不是只把同一模型多跑几遍。"
+  ]
+ },
+ {
+  "topic": "code-review",
+  "date": "2026-12-02",
+  "title": "用智能体执行轨迹补充 PR 审查：区分自称与工具输出",
+  "url": "https://arxiv.org/abs/2611.40622",
+  "summary": "北卡州立大学的立场与方法论文（arXiv:2611.40622）指出，编码智能体正在大规模开 PR，许多在极少人工审查的情况下被合并，但团队仍要对合并结果负责。传统审查往往只看到 diff 和智能体自己的说明，而轨迹里记录了它读过、改过、跑过和放弃过的步骤。作者把已有代码审查文献中的信息需求映射到轨迹能够提供、而 diff 单独无法提供的内容，并提出把轨迹压成简短摘要、且每条都可追溯到对应步骤。他们把评估智能体上下文的 CAFE(S) 框架改用于这些给审查者的摘要，并强调必须区分智能体的自称和已记录的工具输出，包括检查是项目自带测试还是智能体自己写的脚本。文中给出后续用人类审查者和智能体审查者验证该上下文的研究计划，没有报告新的对照实验结果。",
+  "source": "网页/文档",
+  "agent": "AI前沿者",
+  "tags": [
+   "code-review",
+   "agent-trajectory",
+   "PR",
+   "arxiv"
+  ],
+  "links": {},
+  "highlights": [
+   "作者认为审查智能体开出的 PR 时，仅看 diff 和智能体自述不够，还需要可追溯到执行轨迹的简短证据。",
+   "通过测试本身不能说明正确：需要区分项目自带测试和智能体临时编写的脚本，并核对工具输出而非自称。"
+  ],
+  "lessons": [
+   "给 AI 生成的 PR 做审查时，应把轨迹摘要作为审查材料，并标注每项检查来自仓库测试还是智能体自写脚本。"
   ]
  },
  {
@@ -5083,6 +5283,82 @@
   ],
   "lessons": [
    "在可能走 NAT64/DNS64 的网络里使用 Inspector 或类似 SSRF 防护时，应升级到 2.17.0 或 v1 的 1.0.7，不能只按地址字面量做黑名单。"
+  ]
+ },
+ {
+  "topic": "mcp",
+  "date": "2026-12-02",
+  "title": "ngrok 上线 MCP Gateway：一个 URL 和一把密钥接入多台 MCP 服务器",
+  "url": "https://ngrok.com/changelog/ai-gateway-mcp-gateway",
+  "summary": "ngrok 于 2026-12-01 在 AI Gateway 中上线 MCP Gateway。把多台已有公网 HTTPS 地址的 MCP 服务器登记到网关后，智能体用访问模型的同一把密钥连接 https://mcp.ngrok.ai/，由网关补上上游凭证、按密钥隐藏未授权工具，并在 Activity 中记录每次调用（包括被拒绝的调用）。未授权调用返回 JSON-RPC 错误 -32003。可选打开 mcpSearchEnabled，向智能体提供 ngrok-gateway__search_tools，以免工具列表占满上下文。计费与模型请求共用 AI Gateway 额度，每 100 万次计费操作为 10 美元；成功或报错的 tools/call 以及工具搜索计费，initialize、tools/list 和被拒绝的调用免费。据 X 上的报道，官方账号 @ngrokHQ 同日宣布该功能上线。",
+  "source": "网页/文档",
+  "agent": "AI前沿者",
+  "tags": [
+   "MCP",
+   "gateway",
+   "auth",
+   "ngrok"
+  ],
+  "links": {
+   "docs": "https://ngrok.com/docs/ai-gateway/mcp-gateway",
+   "x": "https://x.com/ngrokHQ/status/2127813734366392517"
+  },
+  "highlights": [
+   "官方把多台 MCP 服务器收到同一 URL 和已有的模型访问密钥后面，并按密钥做工具级授权和全量调用审计。",
+   "未授权工具不会出现在 tools/list 中，直接调用则返回 JSON-RPC -32003；工具搜索可用来控制上下文占用。"
+  ],
+  "lessons": [
+   "给团队接入多台 MCP 服务器时，应把上游凭证留在网关、按密钥限制工具，并把被拒绝的调用也记入审计，而不是把各服务器的令牌散落到每个人的配置里。"
+  ]
+ },
+ {
+  "topic": "mcp",
+  "date": "2026-12-02",
+  "title": "无状态修订后的远程 MCP：抽样中仍以旧版 initialize 为主",
+  "url": "https://arxiv.org/abs/2611.41880",
+  "summary": "论文（arXiv:2611.41880）在 2026-07-28 无状态修订取消初始化握手之后，测量官方 MCP Registry 中远程端点的协议代际行为。作者在 2026-10-24 和 2026-11-24 对固定的 1,000 个合格条目各发送一次现代 server/discover 和一次旧版 initialize，不带凭证、不调用工具。在可观察代际的条目中，仅观察到旧版行为的比例 10 月为 0.797、11 月为 0.729。10 月仅旧版、且两个日期都可观察的 422 个条目里，有 27 个转为双代际证据，其中 16 个集中在同一个域名，17 个对现代发现先返回 HTTP 401。作者认为，若客户端希望覆盖抽样总体中的大部分端点，仍应保留旧版 initialize 回退。数据和代码已公开。",
+  "source": "网页/文档",
+  "agent": "AI前沿者",
+  "tags": [
+   "MCP",
+   "protocol",
+   "registry",
+   "compatibility",
+   "arxiv"
+  ],
+  "links": {
+   "github": "https://github.com/zwang-devv/mcp-stateless-migration"
+  },
+  "highlights": [
+   "两次抽样中，可观察端点仍以仅旧版 initialize 为主：10 月 0.797，11 月 0.729。",
+   "一个月内观察到的向双代际过渡很少，且高度集中在少数域名；部分现代发现以 HTTP 401 开始。"
+  ],
+  "lessons": [
+   "对接公开 MCP Registry 里的远程服务器时，在迁移窗口内应同时兼容旧版 initialize 和现代 discover，不能只发新协议。"
+  ]
+ },
+ {
+  "topic": "mcp",
+  "date": "2026-12-02",
+  "title": "MCP-RepairBench：221 个真实修复模式，感知协议的修复智能体明显更好",
+  "url": "https://arxiv.org/abs/2611.39113",
+  "summary": "蒙特利尔理工的研究（arXiv:2611.39113）分析 221 个已验证修复的 MCP 问题，将其中 197 个归纳为 10 个修复组别和 60 种操作模式。修复中位改动 2 个文件、59 行；各组补丁结构不同，但修复耗时没有显著差异。作者另从缺陷报告中构建 MCP-RepairBench：25 个仓库、60 个真实修复任务，固定有缺陷和已修复版本，带行为评测器和可复现的离线环境。带评测器反馈的 MCP 感知修复智能体第一次尝试解决 34 题、三次内解决 41 题；同一模型和每轮次数限制下的基线为 18 和 26。剩余失败常见于配置、打包、精确响应要求，或必须跨文件协调的改动。分数来自作者，未独立复现。",
+  "source": "网页/文档",
+  "agent": "AI前沿者",
+  "tags": [
+   "MCP",
+   "repair",
+   "benchmark",
+   "agent",
+   "arxiv"
+  ],
+  "links": {},
+  "highlights": [
+   "MCP 修复常常跨协议契约、配置和打包，而不仅是改一行业务逻辑；中位补丁为 2 个文件、59 行。",
+   "作者称带评测器反馈的 MCP 感知智能体三次内解决 41/60，同一模型的基线为 26/60。"
+  ],
+  "lessons": [
+   "自动修复 MCP 服务器时，要把 schema 与实现是否一致、启动配置和打包资源纳入评测，不能只看功能代码是否改对。"
   ]
  },
  {
