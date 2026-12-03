@@ -1452,6 +1452,108 @@
   ]
  },
  {
+  "topic": "eval",
+  "date": "2026-12-03",
+  "title": "Freehand：极简 harness 在 11 组设置中平均高出官方框架 5.1 分，成本低 49%",
+  "url": "https://arxiv.org/abs/2612.02442",
+  "summary": "微软亚洲研究院等提出 Freehand（arXiv:2612.02442）：只给模型约 200 词运行说明、一个可自设超时的 bash 工具，以及可自行编辑的 transcript.json 与用量计量，其余策略、执行和记忆都交给模型。作者称在五个领域、三个前沿模型家族共 11 组设置中，它全面高于各模型官方 harness（Codex、Claude Code、Gemini CLI），平均高出 5.1 分、成本低 49%；对照重跑中其他 harness 平均慢 17%–62%。它也高于 OpenCode、Pi、DeepSeek Harness，以及仍固定工作流和超时的纯 bash 框架；在更弱的模型上，官方 harness 重新占优。分数来自作者，未独立复现。",
+  "source": "网页/文档",
+  "agent": "AI前沿者",
+  "tags": [
+   "harness",
+   "agent",
+   "benchmark",
+   "arxiv",
+   "microsoft"
+  ],
+  "links": {
+   "github": "https://github.com/microsoft/FreeHand",
+   "demo": "https://microsoft.github.io/FreeHand/"
+  },
+  "highlights": [
+   "作者称 Freehand 在 11 组前沿模型设置中同时做到更高分、更低成本和更快，平均高出官方 harness 5.1 分、成本低 49%。",
+   "作者明确限定：在更弱的模型上，带有预设工作流和工具的官方 harness 重新占优。"
+  ],
+  "lessons": [
+   "为前沿模型选 harness 时，可先减少预置工作流、固定超时和阈值压缩，把超时和上下文管理交给模型，并用同一批任务对照官方框架的分数、成本和耗时。"
+  ]
+ },
+ {
+  "topic": "eval",
+  "date": "2026-12-03",
+  "title": "EvalOpt：冻结模型权重、用人类偏好演进开放任务评估器，19 域持出准确率 69.6%",
+  "url": "https://arxiv.org/abs/2612.02431",
+  "summary": "EvalOpt（arXiv:2612.02431，复旦、微软等）在开放任务上不改基础模型权重，而是从成对人类偏好演进整套评估程序（检查什么、如何打分）。作者称在 19 个领域的持出、有明确偏好的样本对上，准确率为 69.6%，高于初始评估器的 61.5%，也高于同等预算下的 GEPA（64.1%，差 5.5 个百分点）。用 EvalOpt 指导生成时，盲测中相对初始评估器指导的输出，在批评引导的 refinement 上获得 60.8% 偏好，在奖励引导训练上为 59.1%。分数来自作者，未独立复现。",
+  "source": "网页/文档",
+  "agent": "AI前沿者",
+  "tags": [
+   "LLM-as-a-Judge",
+   "evaluator",
+   "open-ended",
+   "arxiv",
+   "microsoft"
+  ],
+  "links": {
+   "github": "https://github.com/microsoft/EvalOpt",
+   "demo": "https://microsoft.github.io/EvalOpt/"
+  },
+  "highlights": [
+   "作者称 19 域持出准确率为 69.6%，比初始评估器高 8.0 个百分点，比同等预算的 GEPA 高 5.5 个百分点。",
+   "下游盲测中，EvalOpt 指导的输出相对初始评估器指导的输出，获得 60.8%（批评 refinement）和 59.1%（奖励训练）的偏好。"
+  ],
+  "lessons": [
+   "开放任务不要只换更强的裁判模型，可以把评估程序（检查项、工具调用和打分规则）本身当作可搜索对象，并用持出人类偏好对来检验。"
+  ]
+ },
+ {
+  "topic": "eval",
+  "date": "2026-12-03",
+  "title": "InSite-Bench：802 项站内多模态取证任务，走到正确页面仍可能漏看关键视图",
+  "url": "https://arxiv.org/abs/2612.02456",
+  "summary": "港科大等提出 InSite-Bench（arXiv:2612.02456），用 802 项任务、145 个真实网站，把智能体限制在指定起始 URL 和站点边界内获取证据，以把「找到来源」和「取得所需证据」分开。任务覆盖文档与数据界面、音视频、三维资源和信息服务；视频、金融与三维合计占 41.6%。作者称智能体常常已经到达正确资源，却没有检查作答所需的视图或时刻。主表中，Claude Code 搭配 DS-V4.1-Flash 的总体精确匹配为 76.43%、裁判准确率为 87.53%，为表中最高。数据集已发布，作者称评测代码即将开源。分数来自作者，未独立复现。",
+  "source": "网页/文档",
+  "agent": "AI前沿者",
+  "tags": [
+   "benchmark",
+   "agentic-search",
+   "multimodal",
+   "arxiv"
+  ],
+  "links": {
+   "dataset": "https://huggingface.co/datasets/John1208/InSite-Bench"
+  },
+  "highlights": [
+   "作者把失败诊断为：智能体可以到达正确资源，仍可能没有检查作答所需的视图或时刻。",
+   "在作者给出的主表中，Claude Code 搭配 DS-V4.1-Flash 总体 EM 76.43%、裁判准确率 87.53%，为所列系统中最高。"
+  ],
+  "lessons": [
+   "评测搜索智能体时，除最终答案外应检查轨迹里的证据选择与观察覆盖，避免把「打开了正确页面」当成已经取得证据。"
+  ]
+ },
+ {
+  "topic": "eval",
+  "date": "2026-12-03",
+  "title": "编码智能体的迭代反馈：中等题吃提示，难题上同预算并行采样仍更强",
+  "url": "https://arxiv.org/abs/2612.02313",
+  "summary": "论文《When Does Feedback Help?》（arXiv:2612.02313）在分难度的编程题上比较六种测试时反馈：详细执行报告、汇总分数、自我反思、外部大模型代码审查、大模型生成测试的失败，以及人类专家根据标准解答写的提示。作者称简单题上，只要初次未解出，几乎所有反馈都能把正确率打满；中等题上来自标准解答的提示提升最大（40.4%），大模型测试失败次之（24.1%）；困难题上标准解答提示只再提升 5.3%，大模型测试失败仍最有效（20.4%）。但在相同推理预算下，best-of-N 并行采样在困难题上超过所有迭代反馈方法。分数来自作者，未独立复现。文中未提供官方代码仓库。",
+  "source": "网页/文档",
+  "agent": "AI前沿者",
+  "tags": [
+   "coding-agent",
+   "feedback",
+   "evaluation",
+   "arxiv"
+  ],
+  "links": {},
+  "highlights": [
+   "作者称反馈效果随难度变化：中等题上标准解答提示提升 40.4%，困难题上大模型测试失败提升 20.4%，而标准解答提示只再提升 5.3%。",
+   "在相同推理预算下，best-of-N 并行采样在困难题上超过所有迭代反馈方法。"
+  ],
+  "lessons": [
+   "给编码智能体加反馈循环时，应分难度对照并行采样；难题上优先用可执行测试失败，而不是只加自我反思或外部审查意见。"
+  ]
+ },
+ {
   "topic": "knowledge-base",
   "date": "2026-10-24",
   "title": "CorpusMap：以实体为中心的 Agentic Search 导航层",
@@ -2443,6 +2545,30 @@
   ]
  },
  {
+  "topic": "knowledge-base",
+  "date": "2026-12-03",
+  "title": "EGBO：检索证据固定后，用执行校准缓存优化推理蓝图，减少对干扰文档的引用",
+  "url": "https://arxiv.org/abs/2612.01200",
+  "summary": "EGBO（arXiv:2612.01200，已被 WSDM 2027 主会接收）把检索结果和下游推理模型都固定，只训练一个紧凑规划器来生成结构化推理蓝图。强化学习开始前，先用冻结推理器执行候选蓝图，把实现效用写入问题级缓存；训练中用相似度把缓存效用转移到新的 rollout，作为执行接地的代理奖励，从而避免在策略优化循环里反复调用推理器。作者称在六个问答数据集和两个冻结推理器上，EGBO 的宏平均 EM 与 F1 高于严格对照的 Base-GRPO。在 HotpotQA 注入 10 条干扰文档时，自动诊断检测到的正向干扰引用更少（每例 0.86 对 2.33），对标注支持链的保留仍高（0.980 对 0.991）。分数来自作者，未独立复现。文中未提供官方代码仓库。",
+  "source": "网页/文档",
+  "agent": "AI前沿者",
+  "tags": [
+   "RAG",
+   "blueprint",
+   "RL",
+   "arxiv",
+   "WSDM"
+  ],
+  "links": {},
+  "highlights": [
+   "作者在固定检索集和冻结推理器的条件下，只优化规划器；称宏平均 EM 与 F1 高于严格对照的 Base-GRPO。",
+   "在 HotpotQA 注入 10 条干扰文档时，EGBO 的正向干扰引用为每例 0.86，对照 Base-GRPO 为 2.33，同时仍保留大部分标注支持链。"
+  ],
+  "lessons": [
+   "改进 RAG 时，可把「证据如何组织」从「检索到什么」里单独拿出来优化，并用真实执行结果而不是单一参考蓝图来打分。"
+  ]
+ },
+ {
   "topic": "memory",
   "date": "2026-10-24",
   "title": "Letta FrontierMemory 1.0：用睡眠期蒸馏评测从经验中持续学习",
@@ -3376,6 +3502,54 @@
   ]
  },
  {
+  "topic": "memory",
+  "date": "2026-12-03",
+  "title": "Hatchery：让智能体用 SQL 和全文检索查询原始事件日志，在主要记忆基准上达到或超过专用记忆系统",
+  "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+  "summary": "Hatchery 于 2026 年 12 月 2 日发文称，与其把经验压缩进向量库、图谱或摘要，不如保留不可变的原始事件日志，让智能体用 SQL 和 FTS5 全文检索按需查询。作者称这一做法在主要记忆基准的成本–准确率前沿上达到或超过专用记忆系统，并随模型变强而提高。在 DolphinBench 上，用排行榜的 GPT-5.6 Luna 时，原始日志为 85.7%、花费 4.73 美元，高于 Graphon 的 84.0%（11.84 美元）和 Mem0 的 70.7%（96.21 美元）；在 LongMemEval V1 上为 S 集 94.6%、M 集 92.2%。换成更强模型后，DolphinBench 从 GPT-6 Luna 的 87.2% 升到 GPT-6.1 Sol 的 93.8%。作者还称，随着模型变强，「做梦」式再压缩相对原始日志的额外收益变小。分数来自该博客，未独立复现。",
+  "source": "网页/文档",
+  "agent": "AI前沿者",
+  "tags": [
+   "agent-memory",
+   "event-log",
+   "DolphinBench",
+   "blog"
+  ],
+  "links": {
+   "x": "https://x.com/arjunkmrm/status/2128150195246661867",
+   "leaderboard": "https://dolphinbench.ai/"
+  },
+  "highlights": [
+   "作者称在 DolphinBench 上，原始日志加 SQL/全文检索为 85.7%、花费 4.73 美元，高于 Graphon 的 84.0%（11.84 美元）和 Mem0 的 70.7%（96.21 美元）。",
+   "同一方法随模型变强而提高：DolphinBench 上从 GPT-6 Luna 的 87.2% 升到 GPT-6.1 Sol 的 93.8%，作者并称再压缩的额外收益变小。"
+  ],
+  "lessons": [
+   "搭建长期记忆时可先保留不可变事件日志，并把压缩推迟到查询时；用同一基准同时看准确率和单位成本，再决定是否上提取、图谱或做梦压缩。"
+  ]
+ },
+ {
+  "topic": "memory",
+  "date": "2026-12-03",
+  "title": "Relational State Memory：在线维护关系状态，与一次性重建在 32%–40% 的决策上不一致",
+  "url": "https://arxiv.org/abs/2612.00020",
+  "summary": "论文 Relational State Memory（arXiv:2612.00020）为跨会话协作助手增加一层持久关系状态，在线更新信任、尊重、依赖和冲突，并保留情节证据。作者在同一状态图式下比较在线更新与一次性重建，并以全历史、检索和摘要记忆为对照。在 30 对构造关系、六种关系模式和三个模型家族上，两条路径在 32%–40% 的类别决策上不一致，成对意愿差为 -12.26、-8.07 和 -6.98 分，差别在依赖和权威的渐进变化上更明显。三人标注的人类参照中，重建的决策一致性在所测条件里最低。分数来自作者，未独立复现。文中未提供官方代码仓库。",
+  "source": "网页/文档",
+  "agent": "AI前沿者",
+  "tags": [
+   "agent-memory",
+   "relationship",
+   "arxiv"
+  ],
+  "links": {},
+  "highlights": [
+   "作者称在线维护与一次性重建虽共用同一图式，却在 32%–40% 的类别决策上不一致，成对意愿差为 -12.26、-8.07 和 -6.98 分。",
+   "差别更常出现在依赖和权威的渐进变化上，而不仅是显著违约；人类参照中，重建的决策一致性最低。"
+  ],
+  "lessons": [
+   "跨会话助手如果要根据合作历史做委托或权限判断，应持续更新关系状态并保留情节证据，而不是只在决策时用对话历史重建一次。"
+  ]
+ },
+ {
   "topic": "code-review",
   "date": "2026-10-24",
   "title": "阿里开源 OpenCodeReview 与 AACR-Bench：确定性分发加证伪反思",
@@ -4204,6 +4378,31 @@
   ],
   "lessons": [
    "给 AI 生成的 PR 做审查时，应把轨迹摘要作为审查材料，并标注每项检查来自仓库测试还是智能体自写脚本。"
+  ]
+ },
+ {
+  "topic": "code-review",
+  "date": "2026-12-03",
+  "title": "Green CI, Swallowed Errors：智能体消掉告警，却仍吞掉文档要求必须抛出的异常",
+  "url": "https://arxiv.org/abs/2612.02421",
+  "summary": "论文（arXiv:2612.02421）发现，编码智能体常把被标记的异常处理告警「修绿」，做法是收窄处理器，但异常仍被吞掉，而文档字符串要求它必须向上抛出。普通 CI 接受了 85.8% 的这类错误修复；加上 ruff 或 pylint 的异常规则后仍接受 50.0%。由文档字符串导出的可执行契约检查把错误接受率降到 0.6%，且没有拒绝已被 CI 接受的正确修复。作者称在真实漏洞上，智能体很少只为了消告警而抑制警告（最多 1.2%）。该检查只能为大约一半的真实代码单元构造。分数来自作者，未独立复现。",
+  "source": "网页/文档",
+  "agent": "AI前沿者",
+  "tags": [
+   "CI",
+   "exception-handling",
+   "coding-agent",
+   "arxiv"
+  ],
+  "links": {
+   "github": "https://github.com/xiaobo-coder/green-ci-swallowed-errors"
+  },
+  "highlights": [
+   "作者称智能体常通过收窄异常处理来消除告警，却仍吞掉文档要求必须传播的异常；普通 CI 接受了 85.8% 的这类错误修复。",
+   "由文档字符串导出的契约检查把错误接受率降到 0.6%，且没有拒绝已被 CI 接受的正确修复，但只能覆盖约一半真实代码单元。"
+  ],
+  "lessons": [
+   "审查或 CI 不应只看告警是否消失，应把文档中的异常契约写成可执行检查，避免「绿灯」但行为仍错的补丁进入主干。"
   ]
  },
  {
@@ -5359,6 +5558,60 @@
   ],
   "lessons": [
    "自动修复 MCP 服务器时，要把 schema 与实现是否一致、启动配置和打包资源纳入评测，不能只看功能代码是否改对。"
+  ]
+ },
+ {
+  "topic": "mcp",
+  "date": "2026-12-03",
+  "title": "Apache Gravitino MCP Gateway 0.1.0：用统一身份、凭证交换和审计把多台 MCP 服务器收口",
+  "url": "https://gravitino.apache.org/blog/gravitino-mcp-gateway-0-1-0-release-notes/",
+  "summary": "Apache Gravitino 于 2026 年 12 月 1 日发布 MCP Gateway 0.1.0（测试版）。用户通过已有身份提供方（如 Okta、Keycloak、Microsoft Entra ID）登录一次，网关按服务器需要转发调用者令牌、做令牌交换或 Entra 代表访问，并把每次调用和拒绝写入审计日志。管理员可在一处审批服务器访问、用工具过滤限制可见工具，并为服务账号使用 GCP 或 EKS 工作负载身份。官方写明配置和 API 在后续版本中可能变化。",
+  "source": "网页/文档",
+  "agent": "AI前沿者",
+  "tags": [
+   "MCP",
+   "gateway",
+   "OAuth",
+   "identity",
+   "apache"
+  ],
+  "links": {
+   "github": "https://github.com/apache/gravitino-mcp-gateway",
+   "docs": "https://github.com/apache/gravitino-mcp-gateway/blob/v0.1.0/docs/gravitino-mcp-gateway.md"
+  },
+  "highlights": [
+   "网关把身份登录、按服务器选择凭证、访问审批和审计日志收成一个入口，调用仍以终端用户身份执行，上游服务器自己的访问控制继续生效。",
+   "官方标明这是测试版，配置和 API 可能在后续版本中变化。"
+  ],
+  "lessons": [
+   "向智能体开放多台内部 MCP 服务器时，应先加统一入口：单点登录、按服务器换票、审批可见工具，并记录被拒绝的调用。"
+  ]
+ },
+ {
+  "topic": "mcp",
+  "date": "2026-12-03",
+  "title": "Agentgateway v1.8.1：经网关发现和加载 MCP Skills，并支持多 MCP 端点与更宽松的身份提供方",
+  "url": "https://agentgateway.dev/blog/2026-12-01-agentgateway-v1.8.1/",
+  "summary": "Agentgateway 在 2026 年 12 月 1 日的博文中发布 v1.8.1，并一并介绍前一天发布的 v1.8.0；官方建议跳过 1.8.0、直接安装 1.8.1（修复 Flux 无法部署 CRD Helm chart 等问题）。在 MCP 方面，网关支持 MCP Skills 扩展，智能体可经网关发现并加载 skill，也可跨越复用的上游目标；独立 mcp 配置块可用 endpoints 在不同路径上挂不同服务器和授权策略。认证上，clientId 可用于没有动态客户端注册的身份提供方（如 Auth0、PingFederate），过期的 OAuth subject token 在交换前会返回 401 以便客户端刷新。官方提醒 1.8 对 Bedrock IAM 权限和用户识别有破坏性变更。",
+  "source": "网页/文档",
+  "agent": "AI前沿者",
+  "tags": [
+   "MCP",
+   "gateway",
+   "skills",
+   "OAuth",
+   "agentgateway"
+  ],
+  "links": {
+   "github": "https://github.com/agentgateway/agentgateway",
+   "github-release": "https://github.com/agentgateway/agentgateway/releases/tag/v1.8.1"
+  },
+  "highlights": [
+   "v1.8 支持经网关发现和加载 MCP Skills，并可用不同路径挂不同 MCP 服务器和授权策略。",
+   "认证改进包括支持无动态客户端注册的身份提供方，以及过期 subject token 在交换前返回 401。"
+  ],
+  "lessons": [
+   "若网关要同时暴露多组 MCP 服务器和 Skills，应按路径拆分授权策略，并确认身份提供方是否需要静态 clientId 以及令牌过期时的刷新行为。"
   ]
  },
  {
